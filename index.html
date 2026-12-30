@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<!-- Only this site's own files may load, and nothing can be sent to another site. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' data: blob:; worker-src 'self' blob:">
+<title>Shipment photo check</title>
+<meta name="description" content="A phone tool for checking a shipment of heat shrink tube before it goes out. The camera opens for the box, the label and the tube in turn, the phone marks anything that looks unusual, and the person answers Good or Problem with one large button. Big cobalt and white screens, one step at a time. Also called a pre-shipment inspection or QA checklist app.">
+<meta name="theme-color" content="#1240e0">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Shipment check">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="warn" role="alert" hidden></div>
+<main id="m"><p>Opening…</p></main>
+<div id="live" hidden>
+  <video id="video" playsinline muted autoplay></video>
+  <div class="cam-top"><button id="cam-back">Back</button><div><b id="cam-title"></b><p id="cam-how"></p></div></div>
+  <div class="cam-bot"><button id="snap" aria-label="Take photo"></button></div>
+</div>
+<div id="msg" role="status" hidden></div>
+<script src="vision.js"></script>
+<script src="ocr/tesseract.min.js" async></script>
+<script src="app.js"></script>
+</body>
+</html>
