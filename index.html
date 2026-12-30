@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<!-- Only this site's own files may load, and nothing can be sent to another site. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' data: blob:; worker-src 'self' blob:">
+<!-- Only this site's own files may load. The one other address allowed is the family's own storage, used only after sharing is turned on. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' data: blob: https://firestore.googleapis.com; worker-src 'self' blob:">
 <title>Shipment photo check</title>
 <meta name="description" content="A phone tool for checking a shipment of heat shrink tube before it goes out. The camera opens for the box, the label and the tube in turn, the phone marks anything that looks unusual, and the person answers Good or Problem with one large button. Big cobalt and white screens, one step at a time. Also called a pre-shipment inspection or QA checklist app.">
 <meta name="theme-color" content="#1240e0">
@@ -26,6 +26,7 @@
 <div id="msg" role="status" hidden></div>
 <script src="vision.js"></script>
 <script src="ocr/tesseract.min.js" async></script>
+<script src="share.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
